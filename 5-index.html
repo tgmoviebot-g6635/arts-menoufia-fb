@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كلية الآداب – جامعة المنوفية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2570">
+<meta name="description" content="تطبيق لكلية الآداب جامعة المنوفية: الأقسام، المواد، الامتحانات، الجداول والكتب. يشتغل من المتصفح ويحفظ بياناته على الجهاز.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%231c2570%22/%3E%3Cpath%20d%3D%22M32%2022c-5-4-12-4-18-2v24c6-2%2013-2%2018%202%205-4%2012-4%2018-2V20c-6-2-13-2-18%202zM32%2022v24%22%20fill%3D%22none%22%20stroke%3D%22%23f5b83d%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1c2570;--navy2:#3b4fd8;--gold:#f5b83d;--bg:#eef1f9;--card:#fff;--tx:#141a38;--mu:#5a6484;--bd:#e0e5f2;--ok:#1f7a4d;--er:#c0392b;--sh:0 1px 2px rgba(20,26,69,.06),0 12px 28px -14px rgba(20,26,69,.28);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#a9b8ff;--navy2:#7d92ff;--bg:#0b0e1f;--card:#151a33;--tx:#eaedfb;--mu:#a3adcf;--bd:#252c4f;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--navy:#a9b8ff;--navy2:#7d92ff;--bg:#0b0e1f;--card:#151a33;--tx:#eaedfb;--mu:#a3adcf;--bd:#252c4f;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.7);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 "IBM Plex Sans Arabic",Tajawal,Tahoma,sans-serif;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}
+h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",Tajawal,sans-serif;line-height:1.45}
+.wrap{max-width:720px;margin:auto;padding:14px 14px calc(112px + env(safe-area-inset-bottom,0px))}
+svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.hd{background:radial-gradient(circle at 12% -10%,#4c63f0 0,transparent 52%),radial-gradient(circle at 100% 110%,rgba(245,184,61,.35) 0,transparent 40%),linear-gradient(155deg,#0d1238,#1c2570 70%,#2a3799);color:#fff;padding:26px 20px 26px;border-radius:0 0 30px 30px;margin:-14px -14px 16px;position:relative;overflow:hidden;box-shadow:0 20px 40px -24px rgba(20,26,112,.8)}
+.hd::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.4px);background-size:18px 18px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 65%);mask-image:linear-gradient(200deg,#000,transparent 65%)}
+.hd::after{content:"";position:absolute;left:-50px;bottom:-70px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(245,184,61,.12)}
+.hd>*{position:relative;z-index:1}
+.lg{width:54px;height:54px;margin-bottom:10px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}.lg svg{width:100%;height:100%;display:block}
+.hd h1{margin:0;font-size:25px;font-weight:700}
+.hd p{margin:2px 0 0;color:#cdd7f7;font-size:14px}
+h2{font-size:19px;margin:26px 2px 8px;color:var(--navy);font-weight:700}
+.h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.h2 a{font:500 13px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;white-space:nowrap}
+a{color:var(--navy2);font-weight:500;text-underline-offset:3px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:15px 16px;margin:12px 0;box-shadow:var(--sh)}
+.card h3{margin:0 0 6px;font-size:17px;font-weight:700;color:var(--tx);overflow-wrap:anywhere}
+.card p{margin:6px 0;overflow-wrap:anywhere}
+.card p svg{color:var(--navy2)}
+.mu{color:var(--mu);font-size:13.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:1px 11px;font-size:12.5px;color:var(--mu)}
+.tag.f{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border-color:transparent}
+:root:not([data-theme="light"]) .tag.f{color:#0b0e1f}
+.tag.ok{background:rgba(31,122,77,.12);color:var(--ok);border-color:rgba(31,122,77,.35)}
+</style>
+<style>
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:13px;background:var(--bg);margin:4px 0 12px;transition:border-color .15s,background .15s;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--navy2);background:var(--card);outline:0}
+label{display:block;font-size:13.5px;color:var(--mu);font-weight:500;margin-top:4px}
+.btn{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border:0;border-radius:13px;padding:11px 18px;cursor:pointer;font-weight:700;min-height:44px;box-shadow:0 8px 18px -10px rgba(59,79,216,.9);transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.08)}
+:root:not([data-theme="light"]) .btn:not(.g):not(.d){color:#0b0e1f}
+.btn.g{background:transparent;color:var(--navy);border:1.5px solid var(--bd);box-shadow:none}
+.btn.d{background:var(--er);color:#fff;box-shadow:none}
+.btn.s{padding:6px 14px;font-size:13.5px;border-radius:11px;min-height:38px}
+.btn.w{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.row>*{flex:0 0 auto}
+.row .grow{flex:1 1 140px;min-width:0}
+.row .grow input,.row .grow select{margin-bottom:0}
+.row .grow label{margin:0 0 2px}
+nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));inset-inline:8px;max-width:560px;margin-inline:auto;background:color-mix(in srgb,var(--card) 97%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--bd);border-radius:24px;display:flex;justify-content:center;gap:2px;padding:5px;z-index:5;box-shadow:0 18px 40px -14px rgba(20,26,69,.5)}
+nav button{flex:1 1 0;min-width:0;background:none;border:0;padding:3px 1px 2px;font-size:10px;line-height:1.5;color:var(--mu);cursor:pointer;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button b{display:grid;place-items:center;height:30px;width:100%;max-width:46px;border-radius:14px;transition:background .2s,color .2s}
+nav button b svg{width:21px;height:21px}
+nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav button.on{color:var(--navy);font-weight:700}
+nav button.on b{background:var(--gold);color:#141a45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+.chips button{white-space:nowrap}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-30px 0 14px;position:relative;z-index:2}
+.st button{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:8px 2px;cursor:pointer;color:var(--mu);font-size:11.5px;box-shadow:var(--sh);line-height:1.5}
+.st b{display:block;font:700 21px/1.25 "El Messiri",serif;color:var(--navy)}
+.nx{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#f5b83d,#ffd479);color:#141a45;border-radius:18px;padding:13px 15px;margin:0 0 8px;cursor:pointer;box-shadow:var(--sh);width:100%;border:0;text-align:right;font:inherit}
+.nx .mu{color:#4a4320}
+.nx h3{margin:0;font-size:16px}
+.nx .dn{min-width:60px;text-align:center;background:#141a45;color:#ffd479;border-radius:14px;padding:6px 4px;font-size:11.5px;flex:none}
+.nx .dn b{display:block;font:700 24px/1.15 "El Messiri",serif}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dp{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 8px 12px;text-align:center;cursor:pointer;font-weight:600;font-size:13.5px;line-height:1.5;color:var(--tx);box-shadow:var(--sh);transition:transform .15s,border-color .15s;min-height:110px}
+.dp:hover{transform:translateY(-2px);border-color:var(--navy2)}
+.dp span{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 8px;border-radius:15px;background:linear-gradient(145deg,var(--navy2),var(--navy));color:#fff;font-size:24px}
+:root:not([data-theme="light"]) .dp span{color:#0b0e1f}
+.dp span svg{width:24px;height:24px}
+.dp span i{font-style:normal;font:700 23px/1 "El Messiri",serif;color:var(--gold)}
+.sr{border-radius:14px;padding:13px 44px 13px 14px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f7a9c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center/19px;box-shadow:var(--sh);margin:0 0 10px}
+.note{background:rgba(245,184,61,.14);border:1px solid rgba(245,184,61,.5);border-radius:14px;padding:10px 13px;font-size:13.5px;margin:10px 0}
+.note.bad{background:rgba(192,57,43,.09);border-color:rgba(192,57,43,.35)}
+.scr{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td,th{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:right;vertical-align:top}
+.sp{position:fixed;inset:0;background:radial-gradient(circle at 50% 38%,#2a3799 0,#0d1238 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;animation:o .45s .75s forwards}
+.sp .lg{width:88px;height:88px;margin-bottom:14px;animation:pop .6s cubic-bezier(.2,1.3,.4,1) both}
+.sp h1{font-size:30px;margin:0;font-weight:700}
+.sp p{color:#cdd7f7;margin:4px 0 0;font-size:14px}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes o{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.sp{animation-duration:.01s;animation-delay:0s}.sp .lg{animation:none}.dp,.btn{transition:none}}
+#toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));inset-inline:12px;margin:auto;max-width:420px;background:#141a45;color:#fff;border-radius:13px;padding:11px 15px;z-index:30;display:none;text-align:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);border:1px solid rgba(245,184,61,.5);font-size:14.5px}
+#toast.bad{background:#7d1f16;border-color:#e5a3a3}
+@media(max-width:380px){
+  .hd h1{font-size:22px}
+  .wrap{padding-inline:11px}
+  .hd{margin-inline:-11px;padding-inline:16px}
+  .st{gap:6px}
+  .st b{font-size:19px}
+  .st button{font-size:10.5px}
+  nav button{font-size:9.5px}
+  .card{padding:13px 13px}
+}
+@media(max-width:330px){nav button span{display:none}nav button b{height:34px}}
+</style>
+</head>
+<body>
+<div id="splash" class="sp" aria-hidden="true">
+  <div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3b4fd8"/><path d="M32 22c-5-4-12-4-18-2v24c6-2 13-2 18 2 5-4 12-4 18-2V20c-6-2-13-2-18 2zM32 22v24" fill="none" stroke="#f5b83d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="13" r="3" fill="#f5b83d"/></svg></div>
+  <h1>Arts Menoufia</h1><p>كلية الآداب – جامعة المنوفية</p>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<main id="app" class="wrap"></main>
+<noscript><div class="wrap"><div class="note bad">التطبيق محتاج تشغيل JavaScript في المتصفح.</div></div></noscript>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+'use strict';
+const FBCONFIG={apiKey:"AIzaSyA3mSWBgVepGIcBv9kqLxsk9osYE59Xamo",authDomain:"next-step-c37e8.firebaseapp.com",projectId:"next-step-c37e8",storageBucket:"next-step-c37e8.firebasestorage.app",messagingSenderId:"539429445794",appId:"1:539429445794:web:5b2b503d352ff3ed2877fb"};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CACHE='am.fb.cache.v1';
+const S={tab:'home',auth:'login',adm:'subjects',edit:null,fd:'',fy:'',q:'',qr:'',busy:false};
+const D={depts:[],years:[],subjects:[],news:[],exams:[],schedules:[],books:[],users:[]};
+let fbApp=null,auth=null,db=null,ME=null,ROLE='visitor',MYDEPT='',READY=false,UNSUB=[],RT=null,ONLINE=true;
+const COL=['depts','years','subjects','news','exams','schedules','books'];
+function toast(m,bad){const t=$('#toast');if(!t)return;t.textContent=m;t.className=bad?'bad':'';t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>{t.style.display='none'},3600)}
+const isSuper=()=>ROLE==='super_admin';
+const isEditor=()=>ROLE==='dept_editor';
+const canWrite=()=>isSuper()||isEditor();
+const nm=(c,id)=>{const x=(D[c]||[]).find(i=>i.id===id);return x?(x.name||x.title||''):''};
+const dt=t=>{if(!t)return '—';try{return new Date(t).toLocaleString('ar-EG',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return '—'}};
+function fmtDate(s){if(!s)return 'بدون تاريخ';const d=new Date(s+'T00:00:00');if(isNaN(d))return String(s);try{return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return s}}
+function daysLeft(s){const d=new Date(s+'T00:00:00');if(isNaN(d))return null;const n=new Date();const t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((d-t0)/86400000)}
+const KN={mid:'ميدترم',fin:'فاينال',oral:'شفوي',other:'أخرى'};
+const TM={1:'الفصل الأول',2:'الفصل الثاني'};
+const kindName=k=>KN[k]||k||'';
+const termName=t=>TM[t]||'';
+</script>
+<script>
+/* ---------- Firebase ---------- */
+function initFirebase(){
+  try{
+    fbApp=firebase.initializeApp(FBCONFIG);
+    auth=firebase.auth();db=firebase.firestore();
+    try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
+  }catch(e){toast('مش قادر أحمّل Firebase: '+(e.message||e),1)}
+}
+function cacheLoad(){try{const j=JSON.parse(localStorage.getItem(CACHE)||'null');if(j&&j.data)COL.forEach(c=>{if(Array.isArray(j.data[c]))D[c]=j.data[c]})}catch(e){}}
+function cacheSave(){try{localStorage.setItem(CACHE,JSON.stringify({t:Date.now(),data:D}))}catch(e){}}
+function schedule(){clearTimeout(RT);RT=setTimeout(()=>{if(READY)R()},180)}
+function unsub(){UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[]}
+function subscribe(){
+  unsub();
+  COL.forEach(c=>{
+    UNSUB.push(db.collection(c).onSnapshot(s=>{
+      D[c]=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+      cacheSave();schedule();
+    },err=>{console.warn('snap '+c,err.code)}));
+  });
+  if(isSuper())UNSUB.push(db.collection('users').onSnapshot(s=>{D.users=s.docs.map(d=>Object.assign({id:d.id},d.data()));schedule()},()=>{}));
+}
+async function loadRole(){
+  try{
+    const s=await db.collection('users').doc(ME.uid).get();
+    const p=s.exists?s.data():null;
+    ROLE=(p&&p.role)||'visitor';MYDEPT=(p&&p.departmentId)||'';
+  }catch(e){ROLE='visitor';MYDEPT=''}
+}
+const ERR={
+ 'auth/email-already-in-use':'البريد ده مسجل بالفعل',
+ 'auth/invalid-email':'البريد الإلكتروني مش صحيح',
+ 'auth/weak-password':'كلمة المرور ضعيفة، خليها 6 حروف على الأقل',
+ 'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة',
+ 'auth/wrong-password':'البريد أو كلمة المرور غير صحيحة',
+ 'auth/user-not-found':'البريد أو كلمة المرور غير صحيحة',
+ 'auth/too-many-requests':'محاولات كتير، استنى شوية وجرب تاني',
+ 'auth/network-request-failed':'النت مش شغال',
+ 'auth/missing-password':'اكتب كلمة المرور',
+ 'permission-denied':'مالكش صلاحية للعملية دي',
+ 'unavailable':'السيرفر مش متاح دلوقتي، جرّب تاني'
+};
+function errMsg(e){const k=(e&&(e.code||e.message))||'';return ERR[k]||((e&&e.message)||'حصل خطأ')}
+async function register(){
+  if(S.busy)return;
+  const n=$('#rn').value.trim(),e=$('#re').value.trim().toLowerCase(),p=$('#rp').value;
+  if(n.length<3)return toast('اكتب اسمك كامل',1);
+  if(p.length<6)return toast('كلمة المرور 6 حروف على الأقل',1);
+  S.busy=true;
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(e,p);
+    try{await db.collection('users').doc(cred.user.uid).set({uid:cred.user.uid,name:n,email:e,role:'visitor',createdAt:Date.now()})}
+    catch(err){console.warn('profile',err.code);toast('الحساب اتعمل بس الملف الشخصي مش اتحفظ ('+errMsg(err)+')',1)}
+    S.auth='login';toast('تم إنشاء الحساب، أهلًا بيك');R();
+  }catch(err){toast(errMsg(err),1)}
+  S.busy=false;
+}
+async function login(){
+  if(S.busy)return;
+  const e=$('#le').value.trim().toLowerCase(),p=$('#lp').value;
+  if(!e||!p)return toast('اكتب البريد وكلمة المرور',1);
+  S.busy=true;
+  try{await auth.signInWithEmailAndPassword(e,p);S.tab='home';S.q=S.qr=''}
+  catch(err){toast(errMsg(err),1)}
+  S.busy=false;
+}
+async function resetPass(){
+  const e=($('#le')&&$('#le').value.trim().toLowerCase())||'';
+  if(!e)return toast('اكتب بريدك الأول في خانة البريد',1);
+  try{await auth.sendPasswordResetEmail(e);toast('بعتنالك لينك تغيير كلمة المرور على بريدك')}
+  catch(err){toast(errMsg(err),1)}
+}
+function logout(){try{auth.signOut()}catch(e){}S.tab='home';S.q=S.qr='';S.edit=null;S.adm='subjects'}
+/* ---------- المحتوى ---------- */
+const YKEYS={subjects:1,exams:1,schedules:1,books:1};
+function match(c,i){
+  if(S.fd&&i.departmentId&&i.departmentId!==S.fd)return false;
+  if(YKEYS[c]&&S.fy&&i.year&&i.year!==S.fy)return false;
+  return true;
+}
+function hay(c,i){
+  return [i.name,i.title,i.code,i.en,i.author,i.desc,i.body,i.place,kindName(i.kind),nm('depts',i.departmentId),nm('years',i.year)].join(' ').toLowerCase();
+}
+function sorted(c,a){
+  const by=a.slice();
+  if(c==='subjects')by.sort((x,y)=>String(x.code||'').localeCompare(String(y.code||''),'ar',{numeric:true})||String(x.name||'').localeCompare(String(y.name||''),'ar'));
+  else if(c==='exams')by.sort((x,y)=>String(x.date||'9999').localeCompare(String(y.date||'9999')));
+  else if(c==='depts'||c==='years')by.sort((x,y)=>String(x.name||'').localeCompare(String(y.name||''),'ar'));
+  else by.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
+  return by;
+}
+const sel=(c,v,label)=>'<option value="">'+esc(label||'الكل')+'</option>'+(D[c]||[]).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===v?' selected':'')+'>'+esc(x.name)+'</option>').join('');
+function lb(c){
+  const q=S.q;
+  const a=sorted(c,D[c].filter(i=>match(c,i)&&(!q||hay(c,i).indexOf(q)>=0)));
+  return a.map(i=>card(c,i)).join('')||empty(C[c].t);
+}
+function filters(c){
+  return '<input id="srch" class="sr" type="search" inputmode="search" placeholder="ابحث بالاسم أو الكود" value="'+esc(S.qr)+'" aria-label="بحث">'
+    +'<div class="row"><div class="grow"><label for="fdept">القسم</label><select id="fdept">'+sel('depts',S.fd)+'</select></div>'
+    +(YKEYS[c]?'<div class="grow"><label for="fyear">الفرقة</label><select id="fyear">'+sel('years',S.fy)+'</select></div>':'')+'</div>';
+}
+function list(c){
+  return '<div class="hd"><h1>'+esc(C[c].t)+'</h1><p>'+(c==='news'?'آخر الإعلانات':'حسب القسم والفرقة اللي مختارها')+'</p></div>'
+    +filters(c)+'<div id="lst">'+lb(c)+'</div>';
+}
+</script>
+<script>
+/* ---------- الحقول ---------- */
+const D_=['departmentId','القسم','sel:depts:بدون قسم'];
+const YY=['year','الفرقة','sel:years:بدون فرقة'];
+const C={
+subjects:{t:'المواد',f:[['name','اسم المادة'],['code','كود المادة'],['en','الاسم بالإنجليزي'],D_,YY,['term','الفصل','opt:1:الفصل الأول,2:الفصل الثاني'],['desc','وصف أو محاضرات','ta'],['src','رابط المصدر']]},
+news:{t:'الأخبار',f:[['title','العنوان'],['body','النص','ta'],D_,['src','رابط المصدر']]},
+exams:{t:'الامتحانات',f:[['title','المادة أو العنوان'],['kind','النوع','opt:mid:ميدترم,fin:فاينال,oral:شفوي,other:أخرى'],['date','التاريخ','date'],['place','المكان'],D_,YY]},
+schedules:{t:'الجداول',f:[['title','العنوان'],['body','التفاصيل','ta'],D_,YY]},
+books:{t:'الكتب',f:[['title','اسم الكتاب'],['author','المؤلف'],D_,YY,['src','رابط الكتاب']]},
+depts:{t:'الأقسام',f:[['name','اسم القسم']]},
+years:{t:'الفرق',f:[['name','اسم الفرقة']]}};
+function fld(f,v){
+  const k=f[0],l=f[1],t=f[2]||'',id='f_'+k,vv=v==null?'':v;
+  let h='';
+  if(t==='ta')h='<textarea id="'+id+'" rows="4">'+esc(vv)+'</textarea>';
+  else if(t.indexOf('sel:')===0){const p=t.split(':');h='<select id="'+id+'">'+sel(p[1],vv,p[2]||'بدون')+'</select>';}
+  else if(t.indexOf('opt:')===0){
+    const opts=t.slice(4).split(',').map(o=>{const q=o.split(':');return [q[0],q[1]||q[0]]});
+    h='<select id="'+id+'"><option value="">—</option>'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(vv)?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
+  }else h='<input id="'+id+'" type="'+(t==='date'?'date':'text')+'" value="'+esc(vv)+'">';
+  return '<label for="'+id+'">'+esc(l)+'</label>'+h;
+}
+function canEditItem(i){
+  if(isSuper())return true;
+  if(isEditor())return !!i.departmentId&&i.departmentId===MYDEPT;
+  return false;
+}
+function ver(i){
+  if(!i.verified)return '';
+  const u=/^https?:\/\//.test(i.src||'')?'<a href="'+esc(i.src)+'" target="_blank" rel="noopener">الصفحة الرسمية</a>':'';
+  return '<div class="tags"><span class="tag ok">✔ متطابق مع الصفحة الرسمية</span>'+(u?'<span class="tag">'+u+'</span>':'')+'</div>';
+}
+function card(c,i){
+  let h='';
+  const tags='<div class="tags">'+(i.departmentId?'<span class="tag f">'+esc(nm('depts',i.departmentId))+'</span>':'')+(i.year?'<span class="tag">'+esc(nm('years',i.year))+'</span>':'');
+  if(c==='subjects'){
+    h='<h3>'+esc(i.name)+'</h3>'+tags+(i.term?'<span class="tag">'+esc(termName(i.term))+'</span>':'')+(i.code?'<span class="tag">'+esc(i.code)+'</span>':'')+'</div>'
+      +(i.en?'<div class="mu">'+esc(i.en)+'</div>':'')
+      +(i.desc?'<p>'+esc(i.desc)+'</p>':'')+ver(i);
+  }else if(c==='news'){
+    h='<h3>'+esc(i.title)+'</h3><div class="mu">'+esc(dt(i.createdAt))+(i.departmentId?' · '+esc(nm('depts',i.departmentId)):'')+'</div><p>'+esc(i.body)+'</p>'
+      +(i.src?'<div class="mu">المصدر: '+(/^https?:\/\//.test(i.src)?'<a href="'+esc(i.src)+'" target="_blank" rel="noopener">'+esc(i.src)+'</a>':esc(i.src))+'</div>':'');
+  }else if(c==='exams'){
+    h='<h3>'+esc(i.title)+'</h3>'+tags+(i.kind?'<span class="tag">'+esc(kindName(i.kind))+'</span>':'')+'</div><p>'+I('cal')+' '+esc(fmtDate(i.date))+(i.place?' · '+esc(i.place):'')+'</p>';
+  }else if(c==='schedules'){
+    h='<h3>'+esc(i.title)+'</h3>'+tags+'</div>'+(i.body?'<p style="white-space:pre-wrap">'+esc(i.body)+'</p>':'');
+  }else if(c==='books'){
+    h='<h3>'+esc(i.title)+'</h3>'+(i.author?'<div class="mu">'+esc(i.author)+'</div>':'')+tags+'</div>'
+      +(/^https?:\/\//.test(i.src||'')?'<p><a href="'+esc(i.src)+'" target="_blank" rel="noopener">'+I('book')+' فتح الكتاب</a></p>':'');
+  }else h='<h3>'+esc(i.name)+'</h3>';
+  const acts=canEditItem(i)?'<div class="row"><button type="button" class="btn g s" data-act="edit" data-c="'+esc(c)+'" data-id="'+esc(i.id)+'">تعديل</button><button type="button" class="btn d s" data-act="del" data-c="'+esc(c)+'" data-id="'+esc(i.id)+'">حذف</button></div>':'';
+  return '<div class="card">'+h+acts+'</div>';
+}
+const empty=t=>'<div class="card mu">مفيش محتوى في '+esc(t)+' لسه.'+(canWrite()?' ضيفه من لوحة التحكم.':'')+'</div>';
+/* ---------- الدخول ---------- */
+function authView(){
+  const reg=S.auth==='reg';
+  return '<div class="hd"><div class="lg">'+LOGO+'</div><h1>كلية الآداب</h1><p>جامعة المنوفية</p></div>'
+   +'<div class="card"><div class="row" style="margin-bottom:12px">'
+   +'<button type="button" class="btn '+(reg?'g':'')+' grow" data-act="auth" data-mode="login">تسجيل الدخول</button>'
+   +'<button type="button" class="btn '+(reg?'':'g')+' grow" data-act="auth" data-mode="reg">حساب جديد</button></div>'
+   +(reg
+     ?'<label for="rn">الاسم</label><input id="rn" autocomplete="name">'
+      +'<label for="re">البريد الإلكتروني</label><input id="re" type="email" inputmode="email" autocomplete="email" dir="ltr">'
+      +'<label for="rp">كلمة المرور</label><input id="rp" type="password" autocomplete="new-password">'
+      +'<button type="button" class="btn w" data-act="register">إنشاء حساب</button>'
+     :'<label for="le">البريد الإلكتروني</label><input id="le" type="email" inputmode="email" autocomplete="username" dir="ltr">'
+      +'<label for="lp">كلمة المرور</label><input id="lp" type="password" autocomplete="current-password">'
+      +'<button type="button" class="btn w" data-act="login">دخول</button>'
+      +'<p style="text-align:center;margin:10px 0 0"><a href="#" data-act="resetpass">نسيت كلمة المرور؟</a></p>')
+   +'</div>'
+   +'<button type="button" class="btn g w" data-act="guest">تصفح من غير حساب</button>'
+   +'<div class="note">المحتوى متاح للجميع للقراءة. الحساب محتاج بس لو هتنشر أو تعدّل.</div>';
+}
+</script>
+<script>
+/* ---------- الرئيسية ---------- */
+const ROLEAR={visitor:'زائر — قراءة فقط',dept_editor:'محرر قسم',super_admin:'Super Admin'};
+function roleBadge(){
+  if(!ME)return '<span class="tag">زائر</span>';
+  return '<span class="tag '+(isSuper()?'f':'')+'">'+esc(ROLEAR[ROLE]||ROLE)+(isEditor()&&MYDEPT?' · '+esc(nm('depts',MYDEPT)):'')+'</span>';
+}
+function home(){
+  const n=c=>D[c].filter(i=>match(c,i)).length;
+  const ups=D.exams.filter(e=>match('exams',e)&&e.date&&daysLeft(e.date)>=0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const up=ups[0],dl=up?daysLeft(up.date):null;
+  const ex=D.exams.filter(i=>match('exams',i)).sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999'))).slice(0,2);
+  const nw=D.news.filter(i=>match('news',i)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,2);
+  const sc=D.schedules.filter(i=>match('schedules',i)).slice(0,2);
+  const bk=D.books.filter(i=>match('books',i)).slice(0,2);
+  const sb=D.subjects.filter(i=>match('subjects',i)).slice(0,2);
+  return '<div class="hd"><h1>'+(ME?'أهلًا '+esc((ME.displayName||'').split(' ')[0]||'بيك'):'كلية الآداب')+'</h1><p>'+esc(nm('depts',S.fd)||'كل الأقسام')+(S.fy?' · '+esc(nm('years',S.fy)):'')+'</p></div>'
+   +'<div class="st">'
+   +'<button type="button" data-act="go" data-tab="subjects"><b>'+n('subjects')+'</b>مادة</button>'
+   +'<button type="button" data-act="go" data-tab="books"><b>'+n('books')+'</b>كتاب</button>'
+   +'<button type="button" data-act="go" data-tab="exams"><b>'+n('exams')+'</b>امتحان</button>'
+   +'<button type="button" data-act="go" data-tab="news"><b>'+n('news')+'</b>خبر</button></div>'
+   +(up?'<button type="button" class="nx" data-act="go" data-tab="exams"><div class="dn"><b>'+(dl===0?'اليوم':dl)+'</b>'+(dl===0?'':'يوم')+'</div><div><div class="mu">الامتحان الجاي</div><h3>'+esc(up.title)+'</h3><div class="mu">'+esc(kindName(up.kind))+' · '+esc(fmtDate(up.date))+(up.place?' · '+esc(up.place):'')+'</div></div></button>':'')
+   +H('المواد','subjects')+(sb.map(i=>card('subjects',i)).join('')||empty('المواد'))
+   +H('الامتحانات','exams')+(ex.map(i=>card('exams',i)).join('')||empty('الامتحانات'))
+   +'<h2>الأقسام</h2><div class="grid">'+D.depts.map(d=>'<button type="button" class="dp" data-act="dept" data-id="'+esc(d.id)+'"><span>'+ic(d.name)+'</span>'+esc(d.name)+'</button>').join('')+'</div>'
+   +H('الجداول','schedules')+(sc.map(i=>card('schedules',i)).join('')||empty('الجداول'))
+   +H('الكتب','books')+(bk.map(i=>card('books',i)).join('')||empty('الكتب'))
+   +H('آخر الأخبار','news')+(nw.map(i=>card('news',i)).join('')||empty('الأخبار'))
+   +(!ME?'<div class="card"><h3>عايز تنشر محتوى؟</h3><p class="mu">التصفح مجاني من غير حساب. الحساب محتاج بس للمحررين والأدمن.</p><button type="button" class="btn" data-act="go" data-tab="auth">تسجيل الدخول</button></div>':'');
+}
+const H=(t,k)=>'<h2 class="h2">'+esc(t)+'<a href="#" data-act="go" data-tab="'+k+'">عرض الكل</a></h2>';
+/* ---------- حسابي ---------- */
+function profile(){
+  return '<div class="hd"><h1>حسابي</h1><p>'+esc(ME.email||'')+'</p></div>'
+   +'<div class="card"><h3>'+roleBadge()+'</h3>'
+   +(isEditor()?'<p class="mu">بتقدر تضيف وتعدّل محتوى قسم: <b>'+esc(nm('depts',MYDEPT)||'غير محدد')+'</b></p>':'')
+   +(isSuper()?'<p class="mu">عندك صلاحية كاملة على كل الأقسام والمستخدمين.</p>':'')
+   +(!canWrite()?'<p class="mu">حسابك للقراءة بس. لو محتاج تنشر، الأدمن هو اللي بيحدد دورك.</p>':'')
+   +'<label for="pn">الاسم الظاهر</label><input id="pn" value="'+esc(ME.displayName||'')+'" autocomplete="name">'
+   +'<button type="button" class="btn" data-act="savename">حفظ الاسم</button></div>'
+   +(canWrite()?'<div class="card"><h3>لوحة التحكم</h3><button type="button" class="btn" data-act="go" data-tab="admin">افتح اللوحة</button></div>':'')
+   +'<div class="card"><h3>الخروج</h3><button type="button" class="btn g" data-act="logout">تسجيل الخروج</button></div>';
+}
+async function saveName(){
+  const n=$('#pn').value.trim();
+  if(n.length<3)return toast('الاسم قصير',1);
+  try{
+    await ME.updateProfile({displayName:n});
+    await db.collection('users').doc(ME.uid).set({name:n},{merge:true});
+    toast('تم الحفظ');R();
+  }catch(e){toast(errMsg(e),1)}
+}
+</script>
+<script>
+/* ---------- لوحة التحكم ---------- */
+function adminTabs(){
+  const t=[['subjects','المواد'],['exams','الامتحانات'],['schedules','الجداول'],['books','الكتب'],['news','الأخبار']];
+  if(isSuper())t.push(['depts','الأقسام'],['years','الفرق'],['users','المستخدمون'],['seed','بيانات البداية']);
+  return t;
+}
+function adminView(){
+  if(!canWrite())return home();
+  const a=S.adm;
+  let body;
+  if(C[a]&&a!=='users')body=crud(a);
+  else if(a==='users')body=usersView();
+  else if(a==='seed')body=seedView();
+  else body=crud('subjects');
+  return '<div class="hd"><h1>لوحة التحكم</h1><p>'+esc(isSuper()?'كل الأقسام':'قسم '+nm('depts',MYDEPT))+'</p></div>'
+   +'<div class="chips">'+adminTabs().map(t=>'<button type="button" class="btn s '+(a===t[0]?'':'g')+'" data-act="adm" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'+body;
+}
+function crud(c){
+  const e=S.edit&&S.edit.c===c?D[c].find(i=>i.id===S.edit.id):null;
+  const mine=D[c].filter(i=>canEditItem(i)||(!i.departmentId&&isSuper()));
+  return '<div class="card"><h3>'+(e?'تعديل':'إضافة')+' · '+esc(C[c].t)+'</h3>'
+   +C[c].f.map(f=>fld(f,e?e[f[0]]:'')).join('')
+   +'<div class="row"><button type="button" class="btn" data-act="save" data-c="'+c+'">'+(e?'حفظ التعديل':'نشر')+'</button>'
+   +(e?'<button type="button" class="btn g" data-act="cancel">إلغاء</button>':'')+'</div>'
+   +(isEditor()?'<p class="mu">أي حاجة بتضيفها بتتسجل على قسمك تلقائيًا.</p>':'')+'</div>'
+   +sorted(c,mine).map(i=>card(c,i)).join('')
+   +'<div class="note">المحتوى اللي بتضيفه بإيدك ومش من الصفحة الرسمية بيتحسب "غير مؤكد".</div>';
+}
+function editI(c,id){const it=D[c].find(i=>i.id===id);if(!it||!canEditItem(it))return;S.edit={c:c,id:id};R();scrollTo(0,0)}
+async function delI(c,id){
+  const it=D[c].find(i=>i.id===id);
+  if(!it||!canEditItem(it))return;
+  if(!confirm('حذف "'+(it.name||it.title||'')+'"؟'))return;
+  try{await db.collection(c).doc(id).delete();toast('اتحذف');S.edit=null;R()}
+  catch(err){toast(errMsg(err),1)}
+}
+async function saveI(c){
+  if(!canWrite()||S.busy)return;
+  const e=S.edit&&S.edit.c===c?D[c].find(i=>i.id===S.edit.id):null;
+  const o={};
+  for(const f of C[c].f){
+    const k=f[0],el=$('#f_'+k);
+    if(!el)return toast('حقل ناقص: '+f[1],1);
+    o[k]=el.value.trim();
+  }
+  const first=C[c].f[0][0];
+  if(!o[first])return toast('اكتب '+C[c].f[0][1],1);
+  if(isEditor()&&('departmentId' in o))o.departmentId=MYDEPT;
+  if(!isSuper()&&!o.departmentId)o.departmentId=MYDEPT;
+  S.busy=true;
+  try{
+    if(e)await db.collection(c).doc(e.id).set(o,{merge:true});
+    else await db.collection(c).add(Object.assign(o,{createdAt:Date.now(),createdBy:ME.uid}));
+    S.edit=null;toast('تم الحفظ');R();
+  }catch(err){toast(errMsg(err),1)}
+  S.busy=false;
+}
+function usersView(){
+  if(!isSuper())return home();
+  return '<div class="note">دور المستخدم بيتغير من هنا. تغيير الدور أو القسم مسموح للسوبر أدمن بس حسب قواعد Firestore.</div>'
+   +(D.users.length?D.users.map(u=>'<div class="card"><b>'+esc(u.name||u.email||u.id)+'</b>'
+     +'<div class="mu">'+esc(u.email||'')+'</div>'
+     +'<label for="ur_'+esc(u.id)+'">الدور</label><select id="ur_'+esc(u.id)+'" data-uid="'+esc(u.id)+'">'
+     +['visitor','dept_editor','super_admin'].map(r=>'<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+esc(ROLEAR[r])+'</option>').join('')+'</select>'
+     +'<label for="ud_'+esc(u.id)+'">القسم</label><select id="ud_'+esc(u.id)+'">'+sel('depts',u.departmentId,'بدون قسم')+'</select>'
+     +'<button type="button" class="btn s" data-act="saveuser" data-id="'+esc(u.id)+'">حفظ</button></div>').join('')
+    :'<div class="card mu">مفيش مستخدمين مسجلين لسه.</div>');
+}
+async function saveUser(id){
+  if(!isSuper())return;
+  const r=$('#ur_'+id),d=$('#ud_'+id);
+  if(!r)return;
+  try{
+    await db.collection('users').doc(id).set({role:r.value,departmentId:d?d.value:''},{merge:true});
+    toast('اتحفظ');R();
+  }catch(err){toast(errMsg(err),1)}
+}
+function seedView(){
+  if(!isSuper())return home();
+  const n=D.subjects.length;
+  return '<div class="card"><h3>بيانات البداية الرسمية</h3>'
+   +'<p class="mu">بترفع 14 قسم و4 فرق و186 مادة من صفحات الكلية الرسمية مرة واحدة. بتشتغل مرة واحدة، ولو شغلتها تاني مش هتكرر نفس المادة.</p>'
+   +'<p class="mu">عندك دلوقتي '+n+' مادة في قاعدة البيانات.</p>'
+   +'<button type="button" class="btn" data-act="seed">ارفع البيانات الرسمية</button></div>'
+   +'<div class="card"><h3>إزاي تبقى سوبر أدمن</h3><p class="mu">من Firebase Console → Firestore → users → مستندك → role = super_admin. لو مش ظاهر، اعمله من التطبيق ده بعد ما تسجل.</p></div>';
+}
+async function seedAll(){
+  if(!isSuper()||S.busy)return;
+  if(!confirm('رفع البيانات الرسمية (14 قسم + 186 مادة)؟'))return;
+  S.busy=true;toast('بيرفع… استنى شوية');
+  try{
+    const b=db.batch();
+    YEARS.forEach((y,i)=>b.set(db.collection('years').doc('y'+(i+1)),{name:y,order:i+1},{merge:true}));
+    DEPTS.forEach(d=>b.set(db.collection('depts').doc(d[1]),{name:d[0],slug:d[1]},{merge:true}));
+    await b.commit();
+    let n=0,b2=db.batch();
+    Object.keys(SEED).forEach(k=>{
+      const info=DEPTS.find(x=>x[1]===k);if(!info)return;
+      (SEED[k]||[]).forEach(r=>{
+        const lv=+r[0],tm=+r[1],code=String(r[2]||''),name=String(r[3]||''),en=String(r[4]||'');
+        if(!code||!name)return;
+        const id=('s_'+k+'_'+code.replace(/\s+/g,'')).replace(/[^A-Za-z0-9_]/g,'');
+        b2.set(db.collection('subjects').doc(id),{name:name,en:en,code:code,departmentId:info[1],year:'y'+lv,term:tm,src:SRC[k],verified:true,createdAt:Date.now()},{merge:true});
+        n++;
+        if(n%400===0){b2.commit();b2=db.batch()}
+      });
+    });
+    await b2.commit();
+    toast('تم رفع '+n+' مادة');S.busy=false;R();
+  }catch(err){S.busy=false;toast(errMsg(err),1)}
+}
+</script>
+<script>
+/* ---------- الهيكل ---------- */
+const YEARS=['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'];
+const DEPTS=[['اللغة العربية وآدابها','ara'],['اللغة الإنجليزية وآدابها','eng'],['اللغة الفرنسية وآدابها','fre'],['اللغة الألمانية وآدابها','ger'],['اللغة الفارسية وآدابها','per'],['اللغة العبرية وآدابها','heb'],['التاريخ','his'],['الآثار المصرية','arc'],['الجغرافيا','geo'],['علم الاجتماع','soc'],['علم النفس','psy'],['الفلسفة','phi'],['المكتبات والمعلومات','lib'],['الإعلام','med']];
+const SRC={ara:'https://mu.menofia.edu.eg/ART/ARA/DepSubjects/ar',phi:'https://mu.menofia.edu.eg/art/PHI/DepSubjects/ar',psy:'https://mu.menofia.edu.eg/art/PSY/DepSubjects/ar',geo:'https://mu.menofia.edu.eg/art/GEO/View/69736/ar'};
+const SEED={"ara":[[1,1,"111ع ر","النحو والصرف (1)","Grammer And Morphology"],[1,1,"112ع ر","المصادر الأدبية واللغوية","Literary and linguistic Resources"],[1,1,"113ع ر","علوم القرآن ونصوصه","Quran and science texts"],[1,1,"114ع ر","المدخل إلي علم اللغة","Entrance to Linguistics"],[1,1,"115ع ر","تاريخ الأدب الجاهلي","History of Pre-Islamic Literature"],[1,2,"122ع ر","عروض وموسيقى الشعر(1)","Prosody And Poetry"],[1,2,"123ع ر","تاريخ النقد والبلاغة","History Of Criticism and Rhetoric"],[1,2,"124ع ر","نصوص الأدب الجاهلي","Pre-Islamic literature texts"],[1,2,"125ع ر","حضارة إسلامية","Islamic civilization"],[1,2,"126ع ر","تدريب لغوى وتحليل أخطاء","Language training and analysis of errors"],[1,2,"121ع ر","النحو والصرف(2)","Grammer And Morphology(2)"],[1,2,"127ان","لغة إنجليزية","English"],[2,1,"211ع ر","النحو والصرف (1)","Grammer And Morphology(1)"],[2,1,"212ع ر","علوم الحديث ونصوصه","Sunnas Sciences And Texts"],[2,1,"213ع ر","قضايا النقد العربي القديم","The old issues of the Arab Criticism"],[2,1,"214ع ر","شعر عربي إسلامى وأموى","Arab Islamic and And Amoy poatry"],[2,1,"215ن ف","علم النفس العام","General Psychology"],[2,1,"216إن","لغة إنجليزية","English --2 076"],[2,2,"222ع ر","علم اللغة","Linguistics"],[2,2,"223ع ر","البيان والبديع","Rhetoric and figures of speech"],[2,2,"224ع ر","نثر عربي إسلامى وأموى","Islamic and Amoy Arabic Prose"],[2,2,"225ع ر","عروض وموسيقى الشعر (2)","Prosody And Poetry"],[2,2,"226ف ل","فلسفة إسلامية","Islamic philosophy"],[2,2,"221ع ر","نحو وصرف (2)","Grammer And Morphology (2)"],[3,1,"311ع ر","النحو والصرف (1)","Grammer And Morphology (1)"],[3,1,"313ع ر","علم المعاني","Semantics"],[3,1,"312ع ر","نظرية الأدب","Theory of Literature"],[3,1,"314ع ر","أدب مصر الإسلامية حتى العصر الفاطمى","Islamic Egyptian Literatuve untill Famtic age"],[3,1,"316إن","لغة إنجليزية","English"],[3,2,"322ف ل","التصوف الاسلامى","Islamic my sticism"],[3,2,"323ع ر","مذاهب فقهية","Schools of jurisprudence"],[3,2,"324ش ر","لغات شرقية (فارسي- عبري)","Oriental languages (Persian - Hebrew)"],[3,2,"325ع ر","أدب المغرب والأندلس","Literature of Morocco and Andalusia"],[3,2,"326ع ر","النثر في العصر العباسي","Prose in the Abbasid period"],[3,2,"327ع ر","فقه اللغة","Philology"],[3,2,"321ع ر","النحو والصرف(2)","Grammer And Morphology (2)"],[4,1,"411ع ر","النحو والصرف 1","Grammer And Morphology 1"],[4,1,"412ع ر","الأدب المقارن","Comparative Literature"],[4,1,"413ش ر","لغات شرقية (فارسي- عبري)","Oriental languages (Persian - Hebrew)"],[4,1,"414ع ر","المسرح","Theater"],[4,1,"415ع ر","تاريخ مصر الحديث","Egypts modern history"],[4,1,"416ع ر","الرواية والقصة القصيرة","Novel and short story"],[4,2,"422ع ر","أدب مصر الاسلامى من الأيوبيين","Islamic Egyptian Literature From Ayyubid"],[4,2,"423ع ر","أصول فقه وقضايا إسلامية معاصرة","Fundamentals of jurisprudence and contemporary issues of Islamic"],[4,2,"424ع ر","النقد الادبى الحديث","Modern literary criticism"],[4,2,"425ع ر","فقه اللغة","Philology"],[4,2,"426ع ر","الشعر الحديث","Modern Poetry"],[4,2,"427ع ر","نصوص متخصصة بلغة أوروبية","Specialized texts of a European language"],[4,2,"421ع ر","النحو والصرف(2)","Syntax and Morphology (2)"],[3,1,"315ع ر","الشعر في العصر العباسي","Poetry in the Abbasid period"],[1,2,"111","حقوق الإنسان","Human rights"],[2,2,"227","حاسب آلي 2","Computer to 2"],[1,1,"116","حاسب آلي","Computer to 2"]],"phi":[[1,1,"111 ف ل","الفلسفة العامة","General philosophy"],[1,1,"112 ف ل","فكر شرقي قديم","Old Eastern Thinking"],[1,1,"113 ف ل","مدخل إلي الفلسفة الإسلامية","Introduction to Islamic Philosophy"],[1,1,"114 ف ل","نصوص فلسفية قاعة بحث","Philosophical texts of Hall Research"],[1,1,"115 ف ل","مدخل إلي فلسفة السياسة","Introduction to the philosophy of politics"],[1,1,"116 إن","اللغة الإنجليزية - 2467","English --2 467"],[1,2,"122 ف ل","فلسفة الدين","Philosophy of Religion"],[1,2,"123 ف ل","مصادر فلسفية","Philosophical sources"],[1,2,"124 ع ر","اللغة العربية - 2470","Arabic --2 470"],[1,2,"121 ف ل","فلسفة يونانية حتى أفلاطون","Greek philosophy until Plato"],[1,2,"125 ن ف","علم النفس العام - 2472","General Psychology --2 472"],[1,2,"126 أ ج","علم الاجتماع العام","General Sociology"],[2,1,"211 ف ل","الفلسفة اليونانية ونصوصها أرسطو المدارس المتأخرة","Greek Philosophy And Its Texts(Aristotle late Schools)"],[2,1,"212 ف ل","الفلسفة الإسلامية ونصوصهاعلم الكلام (1)","Islamic Philosophy And Its Texts (Speech Sciences)"],[2,1,"213 ف ل","الفلسفة العربية فى العصور الوسطى","Arabic Philosophy in the Middle Ages alos"],[2,1,"214 ف ل","الفلسفة السياسية","Political Philosophy"],[2,1,"215 ف ل","نظرية المعرفة","Epistemology"],[2,1,"216 ع ر","اللغة العربية - 2480","Arabic --2 480"],[2,2,"222 ف ل","علم الأخلاق","Ethics"],[2,2,"223 ف ل","علم الجمال","Aesthetics"],[2,2,"224 ف ل","المنطق الصوري","Formal logic"],[2,2,"225 ف ل","اللغة الأوربية القديمة (يونانية او لاتينية)","European ancient language (Greek"],[2,2,"226 إن","اللغة الإنجليزية - (2485)","English - (2485)"],[4,2,"503","الميتافيزيقا","Metaphysics"],[4,2,"504","فلسفة اللغة","Philosophy of Language"],[4,2,"505","نصوص فلسفية بلغة أوربية حديثة - (2509)","Philosophical texts of the language of modern European - (2509)"],[4,2,"506","فلسفة الحضارة","Philosophy of Civilization"],[4,2,"507","نصوص فلسفية باللغة العربية","Philosophical texts in Arabic"],[4,2,"508","الفكر العربي المعاصر","Contemporary Arab Thought"],[1,2,"111","حقوق الإنسان","Human rights"],[1,2,"127","حاسب آلي 1","Computer to 2"],[2,2,"227","حاسب آلي 2","Computer 2"],[2,2,"221 ف ل","الفلسفة الإسلامية ونصوصهاعلم الكلام(2)","Islamic philosophy and Nsosaalm speech (2)"]],"psy":[[1,1,"111 ن ف","مدخل إلي علم النفس العام","Introduction to General Psychology"],[1,1,"112 ن ف","علم نفس الطفل","Child Psychology"],[1,1,"113 ن ف","مقدمة فى البيولوجيا","Introduction to Biology"],[1,1,"114 ف ل","مدخل إلي الفلسفة العامة","Entrance to the general philosophy"],[1,1,"115 أ ج","مدخل إلي علم الاجتماع","Introduction to Sociology"],[1,1,"116 ع ر","لغة عربية","Arabic language"],[1,2,"122 ن ف","أسس الإحصاء","Statistics Principles"],[1,2,"123 ن ف","سيكولوجية التعلم (1)","Psychology of learning 1"],[1,2,"124 أ ج","الانثروبولوجيا","Anthropology"],[1,2,"125 إن","لغة إنجليزية","English"],[1,2,"121 ن ف","علم نفس المراهقة","Psychology of Adolescence"],[2,1,"211 ن ف","علم نفس الرشد والمسنين","Psychology of adulthood and the elderly"],[2,1,"212 ن ف","علم نفس الفسيولوجى","Physiological psychology"],[2,1,"213 ن ف","علم النفس الاجتماعى","Social Psychology"],[2,1,"214 ن ف","الإحصاء فى البحوث النفسية","Statistics in Psychological Research"],[2,1,"215 ن ف","علم النفس التجريبي","Experimental Psychology"],[2,1,"216 ع ر","لغة عربية","Arabic language"],[2,2,"222 ن ف","نظريات الشخصية","Theories of Personality"],[2,2,"223 ن ف","تاريخ علم النفس وتطوره","History of psychology and its development"],[2,2,"224 ن ف","تجارب فى علم النفس","Experiments in psychology"],[2,2,"225 ف ل","فلسفة العلوم","Philosophy of Science"],[2,2,"226 إ ن","لغة إنجليزية","English"],[2,2,"221 ن ف","سيكولوجيةالتعليم (2)","Learning Psychology"],[3,1,"311 ن ف","مقدمة فى القياس النفسى","Introduction to psychological measurement"],[3,1,"312 ن ف","علم نفس المرضى","The Psychology of patients"],[3,1,"313 ن ف","تجارب فى الشخصية","Personal experiences"],[3,1,"314 ن ف","مدخل إلي علم النفس المعرفى","Introduction to Cognitive Psychology"],[3,1,"315 ن ف","ديناميات الجماعة","Group dynamics"],[3,1,"316 ن ف","استخدام الحاسب الآلي فى البحوث","The use of computers in research"],[3,2,"322 ن ف","سيكولوجية الفئات الخاصة","Psychology of special groups"],[3,2,"323 ن ف","علم نفس اللغة","Psychology of Language"],[3,2,"324 ن ف","علم نفس تربوى","Educational Psychology"],[3,2,"325 ن ف","علم نفس البيئة","The Psychology of the environment"],[3,2,"326 ن ف","نصوص متخصصة بلغة أوربية حديثة","Specialized texts of a modern European language"],[3,2,"321 ن ف","القياس النفسى","psychological Measurement"],[4,1,"411 ن ف","الفحص النفسى الاكلينيكى","Clinical psychological examination"],[4,1,"412 ن ف","علم النفس الصناعى والهندسى","Psychology and Industrial Engineering"],[4,1,"413 ن ف","الإرشاد النفسى","psychological Guiding"],[4,1,"414 ن ف","الطب النفسى","Psychological Medicine"],[4,1,"415 ن ف","مناهج البحث فى علم النفس (1)","Research Methods in Psychology"],[4,1,"416 ن ف","تدريبات ميدانية","Field exercises"],[4,2,"422 ن ف","علم النفس التنظيمي والاستهلاكي","Organisational And Consumption Phychology"],[4,2,"423 ن ف","علم النفس الشرعى (القانونى)","Forensic Psychology (Legal)"],[4,2,"424 ن ف","نصوص نفسية بلغة إنجليزية","English language texts of psychological"],[4,2,"425 ن ف","مناهج البحث فى علم النفس (2)","Research Methods in Psychology (2)"],[4,2,"426 ن ف","تدريب اكلينيكى","Clinical training"],[4,2,"421 ن ف","العلاج النفسى","Psychotherapy"],[1,2,"111","حقوق الإنسان","Human rights"],[2,2,"227","حاسب آلي","Computer to 2"],[1,2,"126","حاسب آلي","Computer to 2"]],"geo":[[1,1,"111 ج غ","جغرافيا طبيعية",""],[1,2,"121 ج غ","جغرافيا حضارية",""],[1,1,"112 ج غ","جغرافيا إقليمية عامة",""],[1,2,"122 ج غ","جغرافيا اقتصادية",""],[1,1,"113 ج غ","مبادئ الخرائط والمساحة",""],[1,2,"123 ج غ","أساليب كمية فى الجغرافيا",""],[1,1,"114 ج غ","جغرافيا الوطن العربى",""],[1,2,"124 ج غ","تاريخ",""],[1,1,"115 ع ر","لغة عربية",""],[1,2,"125 ج غ","علم الاجتماع العام",""],[1,1,"116 ا ن","لغة إنجليزية",""],[1,2,"126 ج غ","فكر انسانى",""],[2,1,"211 ج غ","جغرافيا السكان",""],[2,2,"221 ج غ","جغرافية الريف",""],[2,1,"212 ج غ","الجغرافيا الزراعية",""],[2,2,"222 ج غ","جغرافية الصناعة",""],[2,1,"213 ج غ","جغرافيا مناخية",""],[2,2,"223 ج غ","جغرافية البحار والمحيطات",""],[2,1,"214 ج غ","خرائط وتوزيعات",""],[2,2,"224 ج غ","جغرافية التعدين والطاقة",""],[2,1,"215 ج غ","جغرافيا المياه العذبة",""],[2,2,"225 ج غ","مساحة مستوية",""],[2,1,"216 ع ر","لغة عربية",""],[2,2,"226 إ ن","اللغة الإنجليزية",""],[3,1,"311 ج غ","جغرافيا العالم النامي",""],[3,2,"321 ج غ","جغرافيا النظم البيئية والتخطيط البيئى",""],[3,1,"312 ج غ","جغرافية الصحارى الجافة",""],[3,2,"322 ج غ","قراءة الخرائط والأطالس",""],[3,1,"313 ج غ","جغرافية الحضر",""],[3,2,"323 ج غ","جغرافيا مصر الطبيعية وحوض النيل",""],[3,1,"314 ج غ","جغرافية النقل والمواصلات",""],[3,2,"324 ج غ","صور جوية وفضائية",""],[3,1,"315 ج غ","جيمورفولوجيا",""],[3,2,"325 ج غ","نصوص جغرافية",""],[3,1,"316 ج غ","جغرافيا حيوية",""],[3,2,"326 ج غ","جغرافيا الخدمات",""],[3,2,"327 إ ن","اللغة الإنجليزية",""],[4,1,"411 ج غ","التخطيط الاقليمى",""],[4,2,"421 ج غ","جغرافية السياحة",""],[4,1,"412 ج غ","موضوع جغرافى متطور",""],[4,2,"422 ج غ","الجغرافيا الصحية",""],[4,1,"413 ج غ","دراسة ميدانية نظرية",""],[4,2,"423 ج غ","أحد أقاليم مصر الجغرافية",""],[4,1,"414 ج غ","جغرافية مصر البشرية",""],[4,2,"424 ج غ","دراسة ميدانية تطبيقية",""],[4,1,"415 ج غ","نظم المعلومات الجغرافية",""],[4,2,"425 ج غ","مناهج بحث جغرافى",""],[4,1,"416 ج غ","جغرافية إقليمية(العالم المتقدم)",""],[4,2,"426 ج غ","الجغرافيا السياسية",""],[4,2,"427 ج غ","قاعة بحث",""]]};
+const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3b4fd8"/><path d="M32 22c-5-4-12-4-18-2v24c6-2 13-2 18 2 5-4 12-4 18-2V20c-6-2-13-2-18 2zM32 22v24" fill="none" stroke="#f5b83d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="13" r="3" fill="#f5b83d"/></svg>';
+const P={home:'<path d="M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5"/>',news:'<path d="M5 4h11v16H5zM16 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/>',book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M9 7h7"/>',exam:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14l2 2 4-4"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',hist:'<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M3 10l9-6 9 6"/>',arch:'<path d="M9 3h6M10 3c0 3-4 4-4 9a6 6 0 0 0 12 0c0-5-4-6-4-9M8 13h8"/>',geo:'<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/>',soc:'<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 7-5s7 2 7 5M17 5a3 3 0 0 1 0 6M19 15c2 .7 3 2.3 3 5"/>',psy:'<path d="M12 8v12M12 8c-3-4-8-1-6 3-3 1-2 5 1 5-1 3 3 4 5 2M12 8c3-4 8-1 6 3 3 1 2 5-1 5 1 3-3 4-5 2"/>',phi:'<path d="M12 3a6 6 0 0 0-6 6c0 2 1 3 1 5v2h8v-2c0-2 1-3 1-5a6 6 0 0 0-6-6zM9 20h6"/>',lib:'<path d="M4 3h4v18H4zM10 3h4v18h-4zM16 5l4-1 3 17-4 1z"/>',mic:'<path d="M9 3h6v9a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',cap:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>'};
+const I=k=>'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[k]||'')+'</svg>';
+const IC=[['عربية','ع'],['إنجليزية','A'],['فرنسية','F'],['ألمانية','D'],['فارسية','پ'],['عبرية','א'],['تاريخ','hist'],['آثار','arch'],['جغرافيا','geo'],['اجتماع','soc'],['نفس','psy'],['فلسفة','phi'],['مكتبات','lib'],['إعلام','mic']];
+function ic(n){
+  const hit=IC.find(x=>String(n).indexOf(x[0])>=0);
+  if(!hit)return I('cap');
+  return P[hit[1]]?I(hit[1]):'<i>'+esc(hit[1])+'</i>';
+}
+function nav(){
+  const T=[['home','home','الرئيسية'],['subjects','book','المواد'],['exams','exam','الامتحانات'],['schedules','cal','الجداول']];
+  T.push(ME?['me','user','حسابي']:['auth','user','دخول']);
+  if(canWrite())T.push(['admin','set','اللوحة']);
+  return '<nav aria-label="التنقل">'+T.map(t=>'<button type="button" data-act="go" data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"'+(S.tab===t[0]?' aria-current="page"':'')+' aria-label="'+t[2]+'"><b>'+I(t[1])+'</b><span>'+t[2]+'</span></button>').join('')+'</nav>';
+}
+function go(t){S.tab=t;S.q='';S.qr='';S.edit=null;R();scrollTo(0,0)}
+function R(){
+  const app=$('#app');
+  if(!app)return;
+  if(!READY){app.innerHTML='<div class="card mu" style="margin-top:30px;text-align:center">جاري التحميل…</div>';return}
+  let body;
+  if(S.tab==='auth')body=authView();
+  else if(S.tab==='admin')body=canWrite()?adminView():home();
+  else if(S.tab==='me')body=ME?profile():authView();
+  else if(S.tab==='home')body=home();
+  else if(C[S.tab])body=list(S.tab);
+  else{S.tab='home';body=home()}
+  app.innerHTML=body+nav();
+}
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',function(e){
+  const el=e.target&&e.target.closest?e.target.closest('[data-act]'):null;
+  if(!el)return;
+  const a=el.getAttribute('data-act'),tab=el.getAttribute('data-tab'),id=el.getAttribute('data-id'),c=el.getAttribute('data-c');
+  if(el.tagName==='A')e.preventDefault();
+  switch(a){
+    case 'go':go(tab);break;
+    case 'dept':S.fd=id;S.fy='';S.q='';S.qr='';S.tab='subjects';R();scrollTo(0,0);break;
+    case 'auth':S.auth=el.getAttribute('data-mode')||'login';R();break;
+    case 'register':register();break;
+    case 'login':login();break;
+    case 'resetpass':resetPass();break;
+    case 'logout':logout();break;
+    case 'savename':saveName();break;
+    case 'adm':S.adm=tab;S.edit=null;R();break;
+    case 'edit':editI(c,id);break;
+    case 'del':delI(c,id);break;
+    case 'save':saveI(c);break;
+    case 'cancel':S.edit=null;R();break;
+    case 'saveuser':saveUser(id);break;
+    case 'seed':seedAll();break;
+  }
+});
+document.addEventListener('input',function(e){
+  const t=e.target;
+  if(t&&t.id==='srch'){S.qr=t.value;S.q=t.value.trim().toLowerCase();const l=$('#lst');if(l)l.innerHTML=lb(S.tab)}
+});
+document.addEventListener('change',function(e){
+  const t=e.target;if(!t)return;
+  if(t.id==='fdept'){S.fd=t.value;R()}
+  else if(t.id==='fyear'){S.fy=t.value;R()}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  const id=e.target&&e.target.id;
+  if(id==='lp'){e.preventDefault();login()}
+  else if(id==='rp'){e.preventDefault();register()}
+});
+/* ---------- التشغيل ---------- */
+try{
+  initFirebase();
+  cacheLoad();
+  if(auth){
+    auth.onAuthStateChanged(async function(u){
+      ME=u||null;
+      if(ME){await loadRole()}else{ROLE='visitor';MYDEPT=''}
+      READY=true;subscribe();R();
+    });
+  }else{READY=true;R()}
+}catch(err){
+  READY=true;
+  const app=$('#app');
+  if(app)app.innerHTML='<div class="note bad">حصل خطأ في التشغيل: '+esc(err&&err.message||err)+'</div>';
+}
+setTimeout(function(){const sp=document.getElementById('splash');if(sp&&sp.parentNode)sp.parentNode.removeChild(sp)},1700);
+</script>
+</body>
+</html>
